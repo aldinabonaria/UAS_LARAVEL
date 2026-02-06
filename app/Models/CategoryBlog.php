@@ -13,6 +13,5 @@ class CategoryBlog extends Model
     protected $fillable = [
         'name',
         'description',
-        'is_active',
     ];
 }

@@ -20,7 +20,8 @@ class CategoryBlogForm
                 ->nullable(), // <- hanya satu nullable, baris kedua dihapus
             Forms\Components\Toggle::make('is_active')
                 ->label('Active')
-               ->default(true)
+                ->default(true)
+
         ]);
     }
 }

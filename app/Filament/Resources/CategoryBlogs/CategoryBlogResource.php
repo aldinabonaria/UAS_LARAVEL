@@ -9,7 +9,6 @@ use App\Filament\Resources\CategoryBlogs\Schemas\CategoryBlogForm;
 use App\Filament\Resources\CategoryBlogs\Tables\CategoryBlogsTable;
 use App\Models\CategoryBlog;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -22,8 +21,6 @@ class CategoryBlogResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'name';
-
-    protected static UnitEnum|string|null $navigationGroup = 'Content';
 
     public static function form(Schema $schema): Schema
     {

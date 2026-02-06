@@ -23,7 +23,7 @@ class BannersTable
                 ImageColumn::make('image_url'),
                 TextColumn::make('position')
                     ->searchable(),
-                IconColumn::make('is_active')
+               IconColumn::make('is_active')
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()

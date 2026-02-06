@@ -12,14 +12,15 @@ class Article extends Model
 
     // Kolom yang boleh diisi (mass assignment)
     protected $fillable = [
-        'title',
-        'slug',
-        'excerpt',
-        'content',
-        'status',
-        'published_at',
-        'featured_image',
-    ];
+    'title',
+    'slug',
+    'excerpt',
+    'featured_image',        // 🔥 HARUS SAMA DENGAN FILAMENT & DB
+    'content',
+    'status',
+    'published_at',
+];
+
 
     // Konversi otomatis tipe data
     protected $casts = [

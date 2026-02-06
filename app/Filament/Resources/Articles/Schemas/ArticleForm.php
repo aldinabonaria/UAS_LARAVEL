@@ -4,57 +4,44 @@ namespace App\Filament\Resources\Articles\Schemas;
 
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\RichEditor;
-use Filament\Schemas\Components\Utilities\Set;
-use Illuminate\Support\Str;
+use Filament\Forms\Components\Select;
 
 class ArticleForm
 {
     public static function configure(Schema $schema): Schema
     {
-        return $schema->components([
+        return $schema->schema([
             TextInput::make('title')
                 ->label('Judul')
-                ->required()
-                ->live(onBlur: true)
-                ->afterStateUpdated(function (Set $set, ?string $state) {
-                    $set('slug', Str::slug((string) $state));
-                }),
+                ->required(),
 
             TextInput::make('slug')
-                ->required()
-                ->rules(['alpha_dash'])
-                ->unique(ignoreRecord: true), // abaikan current record saat edit
+                ->required(),
 
-            TextInput::make('excerpt')
-                ->label('Ringkasan')
-                ->maxLength(255),
+            Textarea::make('excerpt')
+                ->label('Ringkasan'),
 
+            // ✅ INI YANG PENTING
             FileUpload::make('featured_image')
-                ->label('Gambar Utama')
+                ->label('Gambar Wisata')
                 ->image()
+                ->disk('public')
                 ->directory('articles')
-                ->visibility('public'), // pastikan storage:link
+                ->imagePreviewHeight('200')
+                ->required(),
 
             RichEditor::make('content')
-                ->label('Konten')
-                ->columnSpanFull(),
+                ->label('Konten'),
 
             Select::make('status')
                 ->options([
                     'draft' => 'Draft',
                     'published' => 'Published',
                 ])
-                ->default('draft'),
-
-            DateTimePicker::make('published_at')
-                ->label('Tanggal Terbit')
-                ->native(false)
-                ->seconds(false),
+                ->required(),
         ]);
     }
 }
-

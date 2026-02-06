@@ -18,7 +18,6 @@ class BannerForm
                 TextInput::make('title')
                     ->required(),
 
-
                 FileUpload::make('image_url')
                     ->image()
                     ->required(),
@@ -34,11 +33,8 @@ class BannerForm
                     ->required()
                     ->default('top'),
 
-
                 Toggle::make('is_active')
                     ->required(),
-
-
 
        ]);
     }
